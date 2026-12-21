@@ -1,6 +1,7 @@
-// Commit 2: sensor membaca jarak kendaraan
+// Commit 3: hijau lebih lama kalau ada antrean
 const int MERAH = 25, KUNING = 26, HIJAU = 27;
 const int TRIG = 5, ECHO = 18;
+const int BATAS_ANTREAN = 15;  // cm
 
 void setup() {
   Serial.begin(115200);
@@ -33,8 +34,22 @@ void nyala(int pin, int detik) {
   digitalWrite(pin, LOW);
 }
 
+bool adaAntrean() {
+  long jarak = bacaJarak();
+  return jarak > 2 && jarak <= BATAS_ANTREAN;
+}
+
 void loop() {
   nyala(MERAH, 5);
-  nyala(HIJAU, 5);
+
+  int lamaHijau = 5;
+  if (adaAntrean()) {
+    lamaHijau = 10;
+    Serial.println("Ada antrean, hijau 10 detik");
+  } else {
+    Serial.println("Sepi, hijau 5 detik");
+  }
+
+  nyala(HIJAU, lamaHijau);
   nyala(KUNING, 2);
 }
