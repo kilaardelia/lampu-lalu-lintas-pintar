@@ -1,4 +1,4 @@
-// Commit 3: hijau lebih lama kalau ada antrean
+// Commit 4: hitung mundur di Serial Monitor
 const int MERAH = 25, KUNING = 26, HIJAU = 27;
 const int TRIG = 5, ECHO = 18;
 const int BATAS_ANTREAN = 15;  // cm
@@ -24,9 +24,16 @@ long bacaJarak() {
 }
 
 void nyala(int pin, int detik) {
+  String warna = "KUNING";
+  if (pin == MERAH) warna = "MERAH";
+  if (pin == HIJAU) warna = "HIJAU";
+
   digitalWrite(pin, HIGH);
-  for (int i = 0; i < detik; i++) {
-    Serial.print("Jarak: ");
+  for (int sisa = detik; sisa > 0; sisa--) {
+    Serial.print(warna);
+    Serial.print(" - sisa ");
+    Serial.print(sisa);
+    Serial.print(" detik | jarak ");
     Serial.print(bacaJarak());
     Serial.println(" cm");
     delay(1000);
